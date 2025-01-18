@@ -246,17 +246,113 @@ int main(int argc, char *argv[])
 
 ### Filter and HFilter concept 
 
-#### Filter 
+- Scid uses two types of filters : 
+   - The general filters : allow to search games on simple criteria used
+	  by records in interfaces : 
+       - name, elo, country of players 
+       - dates of games 
+       - openings : ECO codes or opening names
+       - results of games : win, draw, lost
+       - Variants : blitz, standard etc 
+   - HFilters and advanced filters allowing more complex search for
+    developpers or advanced users. These filters are defined by scripts or 
+    expressions. 
+   - HFilters use scripts for : 
+       - filter games with patterns in played moves 
+       - tactics schemes
+       - positions as FEN or internal SCID scodes
+       - combine theses criterias
+   - For example : 
+       - find all games where opening was played until 10 first moves
+       - find all game with Bf7 sacrifice
+       - compare several games on the same type of position 
+       - games with % of win more than a percentage
+       - games played by a player on the 5 last years with a Elo more than 2400
+       
+### The configuration of HFilters
+
+- The HFilter can be combined with scripts files of interfaces in SCID
+- An example of script	in TCL. This is not available with the Qt6/C++ 
+- Scripts will be implemented in QML to be complient wih Qt6/C++
+
+- An example in old TCL
+~~~
+proc MyCustomFilter {gameData} {
+    # extract movers
+    set moves [getMoves $gameData]
+    # check a sequenc of moves 
+    if {[string match "*e4 e5 Nf3*" $moves]} {
+        return true
+    }
+    return false
+}
+~~~
+
+### Features
+
+- Scid allows to store and reload HFilters
+- Scid allows to apply a HFilter for the whole or for a part of Database
+- Combine many filters with OR AND or NOT
+
+Script will be avalaible with QML to be complient wih Qt6.6/C++ in future
+version.
+
+    
+	
+#### Filters 
 
 It is possible to search according different criteria.
-But for all of theses creteria, the list of matching games is stored in Filter Object.
+For all of theses criteria, the list of matching games 
+is stored in Filter Object.
+A filter is a selection of games usually obtaining 
+searching in the Database. 
 
+A new filter is created by calling the function **newFilter** and 
+must be released by function **deleteFilter**
+
+The getFilter make filter from filterId
+
+~~~cpp
+HFilter getFilter(std::string_view filterId) const;
+~~~
+
+A composing filter is a special combination of two filters who selected
+only the games containind the set of filters.
+
+A composed filter is a special construct created combining two filters
+and includes only the games contained in both filters.
+It should NOT be deleted and became invalid if any of its components is 
+deleted. 
+
+The function is 
+~~~cpp
+std::string composeFilter(std::string_view mainFilter,
+	                          std::string_view maskFilter) const;
+~~~	                                                   
+
+
+~~~cpp	
+size_t listGames(const char* criteria, size_t start, size_t count,
+	                 const HFilter& filter, gamenumT* destCont)
+~~~	                 
+	
+The function listgames get a list of ordered game
+indexes sorted by the criteria parameter
+The function will be faster if a SortCache object matching the criteria already
+exists, created by **createSortCache**
+
+Each filed should be followed by '+' fo ascending order
+and - for descending order. 
+
+
+
+	
 - 0 value indicates the game is excluded
 - 1-255 indicates the game is included and the position 
 to show when the game is loaded. 
 	- 1 is the start position
 	- 2 is the next one ie the position after the 
 	firt white move. 
-	- 3 is tne position aftet the black first move
+	- 3 is the position after the black first move
 	
 	

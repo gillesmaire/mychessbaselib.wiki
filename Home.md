@@ -45,10 +45,21 @@ I you use this document it is to develop an other one program like myChessBase
 
 Gilles Maire writing https://www.gillesmaire.com
 
-I am 63 years old man specialist Qt and embeded Linux living in Paris. You can
+I am 63 years old man specialist Qt and embeded Linux living in Paris France. You can
 find all my developpements on https://www.gillesmaire.com
 
-You can contact me for job à gilles@gillesmaire.com
+You can contact me for job à gilles@gillesmaire.com sometimes I work on teaching sometime
+to developp or debugs programs in C++/Qt.
+
+### Progress in Work 
+
+I am testing all the porting applications. The program I wrote is containing in chessbase.cpp and chessbas.h.
+To have an idea about my progression work I indicate the line of procedure in chessbase.h followed by / total line in the chessbase.cpp
+
+The actual status is :  143 / 557 ( 25% ) 
+
+After the test I will continue write a Qt Chess Database with scid for Qt library
+
 
 ## scid5lib developper guide 
 
